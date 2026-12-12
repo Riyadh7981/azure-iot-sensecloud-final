@@ -41,6 +41,10 @@ This repository currently documents and contains the Wokwi/ESP32 firmware portio
 - `docs/AZURE_ARCHITECTURE.md` — high-level architecture and resource map, distinguishing observed resources from components still requiring source/configuration confirmation.
 - `docs/SCENARIO_S10.md` — assigned Gecko Terrarium scenario, device ID, Humidex formula/status bands, alert rule, dashboard widget, and reference test vectors.
 - `azure/functions/processTelemetry/` — starter Python Azure Function for S10 validation, Humidex calculation, status classification, and Cosmos DB output.
+- `azure/functions/getReadings/` — HTTP API starter for recent S10 Cosmos DB readings.
+- `azure/functions/silentDeviceMonitor/` — timer-triggered 10-minute silent-device monitor with alert cooldown.
+- `docs/COSMOS_DB_SCHEMA_S10.md` — proposed S10 Cosmos DB document model.
+- `azure/logic-apps/S10-humidity-alert-event-grid.md` — Event Grid humidity-alert configuration notes.
 - `azure/static-web-app/` — sanitized dashboard source copy and setup notes.
 - `azure/logic-apps/` — notes about the observed Logic App workflows.
 
