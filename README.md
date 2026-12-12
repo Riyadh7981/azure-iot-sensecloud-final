@@ -34,3 +34,13 @@ Any signed endpoint URLs previously included in shared source/archive material s
 ## Current status
 
 This repository currently documents and contains the Wokwi/ESP32 firmware portion only. Add the Azure Function app, Stream Analytics query, Cosmos DB/API/SignalR dashboard code, Logic App workflow exports (without secrets), and evidence screenshots to make the repository a complete project hand-in.
+
+## Azure resource documentation
+
+- `azure/RESOURCE_INVENTORY.md` — Azure resources observed in the Portal.
+- `docs/AZURE_ARCHITECTURE.md` — high-level architecture and resource map, distinguishing observed resources from components still requiring source/configuration confirmation.
+- `azure/static-web-app/` — sanitized dashboard source copy and setup notes.
+- `azure/logic-apps/` — notes about the observed Logic App workflows.
+
+The Azure architecture document is a project map, not proof that every planned service is connected end-to-end. Add sanitized source/configuration exports and deployment evidence as they become available.
+
