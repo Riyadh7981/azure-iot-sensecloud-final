@@ -47,7 +47,7 @@ def main(mytimer: func.TimerRequest) -> None:
 
         # Store the alert state in Azure Table Storage to avoid repeated emails.
         from azure.data.tables import TableServiceClient, UpdateMode
-        table_service = TableServiceClient.from_connection_string(os.environ["AZUREWebJobsStorage"])
+        table_service = TableServiceClient.from_connection_string(os.environ["AzureWebJobsStorage"])
         table = table_service.get_table_client(os.getenv("SILENT_ALERT_TABLE", "SilentDeviceState"))
         try:
             table.create_table()
