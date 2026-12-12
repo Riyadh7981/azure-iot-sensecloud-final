@@ -1,52 +1,60 @@
-# Azure IoT SenseCloud Final Project
+# Azure IoT SenseCloud Final Project — Scenario S10
 
-An ESP32-S3/DHT22 telemetry prototype using Wokwi and Azure-hosted HTTP workflows.
+An ESP32-S3/DHT22 Gecko Terrarium monitoring project using Wokwi and Microsoft Azure.
+
+## Scenario S10
+
+- Device ID: `s10-2026512836`
+- Scenario: `S10`
+- Telemetry interval: 30 seconds
+- Derived metric: Humidex (rounded to two decimal places)
+- Status bands: COLD (<30), COMFORT (30 to <42), HEAT STRESS (≥42)
+- Humidity alert: strictly greater than 60%
+- Silent-device alert: no telemetry for 10 minutes
+
+See [Scenario S10](docs/SCENARIO_S10.md) for the assigned formula, thresholds, and test vectors.
 
 ## Repository contents
 
-- `firmware/wokwi/sketch.ino` — ESP32 firmware that reads DHT22 temperature and humidity and posts telemetry as JSON.
-- `firmware/wokwi/diagram.json` — Wokwi circuit layout.
-- `firmware/wokwi/libraries.txt` — Wokwi library dependencies.
-- `firmware/wokwi/wokwi-project.txt` — Wokwi project link.
-- `docs/DEPLOYMENT_STATUS.md` — scope and deployment notes.
+- `firmware/wokwi/` — ESP32/DHT22 Wokwi firmware, circuit, dependencies, and project link.
+- `azure/functions/processTelemetry/` — Event Hub-triggered telemetry validation, Humidex calculation, status classification, and Cosmos DB output.
+- `azure/functions/getReadings/` — HTTP API starter for recent S10 Cosmos DB readings.
+- `azure/functions/silentDeviceMonitor/` — timer-triggered 10-minute silent-device monitor with alert cooldown.
+- `azure/static-web-app/` — sanitized S10 dashboard with session counters and charts.
+- `azure/logic-apps/` — Logic App resource notes and S10 humidity-alert configuration.
+- `docs/SCENARIO_S10.md` — assigned scenario requirements.
+- `docs/AZURE_ARCHITECTURE.md` — high-level architecture and resource map.
+- `docs/COSMOS_DB_SCHEMA_S10.md` — proposed Cosmos DB document model.
+- `docs/DEPLOYMENT_GUIDE_S10.md` — ordered Azure deployment and security guide.
+- `docs/DEPLOYMENT_STATUS.md` — current implementation and deployment status.
 
-## Architecture (prototype)
+## Intended architecture
 
-ESP32 + DHT22 → HTTPS-triggered Azure Logic App workflow(s) → downstream processing/notification.
+ESP32-S3 + DHT22 → Azure IoT Hub → Azure Functions → Cosmos DB → HTTP API → Static Web App dashboard.
 
-The wider course architecture also includes Azure IoT Hub, Azure Functions, Cosmos DB, Stream Analytics, an HTTP API, SignalR dashboard, and alerting. Those service source files/configuration exports are not included in this repository yet; see `docs/DEPLOYMENT_STATUS.md`.
+Azure Stream Analytics, Service Bus, Blob Storage, and Logic Apps support stream processing, telemetry archiving, and alerts. The exact resource wiring must be verified in the Azure Portal.
 
 ## Run in Wokwi
 
 1. Open the project link in `firmware/wokwi/wokwi-project.txt`.
 2. Install the libraries listed in `firmware/wokwi/libraries.txt` if prompted.
-3. Configure the Wi-Fi and endpoint settings in `sketch.ino` for your own test environment.
-4. Do not commit real signed Logic App trigger URLs, connection strings, keys, or credentials. Use placeholders in source control and store secrets in local/private configuration.
+3. Run the simulation and inspect the serial monitor for the S10 JSON telemetry.
+4. Configure a private, secure IoT Hub ingestion method before expecting telemetry to reach Azure.
 
-## Telemetry payload
+The checked-in firmware deliberately contains endpoint placeholders. It does not contain a device SAS token, IoT Hub connection string, or signed Logic App URL. Do not commit credentials to this public repository.
 
-The firmware sends a JSON object containing temperature and humidity readings. See `firmware/wokwi/sketch.ino` for the exact field names and posting interval.
+## Deployment and verification status
+
+The repository contains source code and deployment documentation for the listed components. This does **not** mean all Azure components have been deployed, connected, or tested end-to-end. Consult [Deployment Status](docs/DEPLOYMENT_STATUS.md) and [Deployment Guide](docs/DEPLOYMENT_GUIDE_S10.md) before configuring Azure.
 
 ## Security
 
-Any signed endpoint URLs previously included in shared source/archive material should be regenerated in Azure before reuse. Never publish SAS tokens, signed trigger URLs, API keys, connection strings, or personal credentials.
+- Never commit connection strings, SAS tokens, Function keys, signed Logic App URLs, passwords, or `.env` files.
+- Do not place a Function key in public dashboard JavaScript.
+- Regenerate any signed endpoint URL that may have been exposed in an earlier archive or source file.
+- Keep Azure credentials in Function App settings or another approved secret store.
 
-## Current status
+## Project links
 
-This repository currently documents and contains the Wokwi/ESP32 firmware portion only. Add the Azure Function app, Stream Analytics query, Cosmos DB/API/SignalR dashboard code, Logic App workflow exports (without secrets), and evidence screenshots to make the repository a complete project hand-in.
-
-## Azure resource documentation
-
-- `azure/RESOURCE_INVENTORY.md` — Azure resources observed in the Portal.
-- `docs/AZURE_ARCHITECTURE.md` — high-level architecture and resource map, distinguishing observed resources from components still requiring source/configuration confirmation.
-- `docs/SCENARIO_S10.md` — assigned Gecko Terrarium scenario, device ID, Humidex formula/status bands, alert rule, dashboard widget, and reference test vectors.
-- `azure/functions/processTelemetry/` — starter Python Azure Function for S10 validation, Humidex calculation, status classification, and Cosmos DB output.
-- `azure/functions/getReadings/` — HTTP API starter for recent S10 Cosmos DB readings.
-- `azure/functions/silentDeviceMonitor/` — timer-triggered 10-minute silent-device monitor with alert cooldown.
-- `docs/COSMOS_DB_SCHEMA_S10.md` — proposed S10 Cosmos DB document model.
-- `azure/logic-apps/S10-humidity-alert-event-grid.md` — Event Grid humidity-alert configuration notes.
-- `azure/static-web-app/` — sanitized dashboard source copy and setup notes.
-- `azure/logic-apps/` — notes about the observed Logic App workflows.
-
-The Azure architecture document is a project map, not proof that every planned service is connected end-to-end. Add sanitized source/configuration exports and deployment evidence as they become available.
-
+- GitHub repository: https://github.com/Riyadh7981/azure-iot-sensecloud-final
+- Wokwi simulation: https://wokwi.com/projects/482862226559068161
