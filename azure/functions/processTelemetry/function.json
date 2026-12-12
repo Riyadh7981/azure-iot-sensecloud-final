@@ -1,0 +1,23 @@
+{
+  "scriptFile": "__init__.py",
+  "bindings": [
+    {
+      "type": "eventHubTrigger",
+      "name": "events",
+      "direction": "in",
+      "eventHubName": "%IOT_HUB_EVENTHUB_NAME%",
+      "connection": "IOT_HUB_EVENTHUB_CONNECTION",
+      "consumerGroup": "$Default",
+      "cardinality": "many"
+    },
+    {
+      "type": "cosmosDB",
+      "name": "outputDocument",
+      "direction": "out",
+      "databaseName": "%COSMOS_DATABASE_NAME%",
+      "containerName": "%COSMOS_CONTAINER_NAME%",
+      "connection": "COSMOS_DB_CONNECTION",
+      "createIfNotExists": false
+    }
+  ]
+}
