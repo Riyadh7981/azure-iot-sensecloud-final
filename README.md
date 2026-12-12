@@ -39,6 +39,7 @@ This repository currently documents and contains the Wokwi/ESP32 firmware portio
 
 - `azure/RESOURCE_INVENTORY.md` — Azure resources observed in the Portal.
 - `docs/AZURE_ARCHITECTURE.md` — high-level architecture and resource map, distinguishing observed resources from components still requiring source/configuration confirmation.
+- `docs/SCENARIO_S10.md` — assigned Gecko Terrarium scenario, device ID, Humidex formula/status bands, alert rule, dashboard widget, and reference test vectors.
 - `azure/static-web-app/` — sanitized dashboard source copy and setup notes.
 - `azure/logic-apps/` — notes about the observed Logic App workflows.
 
