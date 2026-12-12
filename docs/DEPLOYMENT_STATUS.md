@@ -1,47 +1,56 @@
 # Deployment status
 
-## Included in this repository package
-- ESP32 firmware source (DHT22 on GPIO 15)
-- Wokwi circuit diagram
-- Wokwi library list
-- Wokwi project reference
+Last repository update: 13 December 2026.
 
-## Not included yet
-- Azure Function source code
-- Stream Analytics query/configuration export
-- Cosmos DB schema/sample documents
-- HTTP API source/configuration
-- SignalR dashboard source
-- Logic App workflow definition/export
-- Final deployment and test screenshots
+## Source files committed
 
-Do not add Azure secrets or signed trigger URLs to Git history. Use placeholders in examples and document how to configure secrets locally.
+- ESP32/Wokwi firmware and DHT22 circuit (GPIO 15; 30-second S10 telemetry interval).
+- Official Scenario S10 specification and Humidex formula/status bands.
+- Static Web App dashboard source with Humidex display, charts, humidity alert indicator, and three page-session status counters.
+- Python Azure Functions starter:
+  - `processTelemetry`: Event Hub trigger, S10 validation, Humidex/status calculation, Cosmos DB output.
+  - `getReadings`: HTTP API for recent Cosmos DB readings, bounded result count, CORS preflight handling.
+  - `silentDeviceMonitor`: timer-triggered 10-minute silent-device check with Table Storage cooldown.
+- Shared Functions host configuration and Python dependencies.
+- Cosmos DB schema proposal.
+- S10 humidity-alert/Event Grid configuration notes.
+- S10 Stream Analytics query template for archiving all S10 readings and sending humidity >60% events to the alert queue.
+- Azure resource inventory, architecture map, deployment guide, and this status record.
 
-## S10 implementation added to repository
-- Scenario S10 specification: `docs/SCENARIO_S10.md`.
-- ESP32/Wokwi sketch now adds `deviceId`, `scenario`, temperature, humidity, Humidex, status, and a 30-second send interval.
-- Static Web App dashboard source now includes Humidex display and page-session counters for COLD, COMFORT, and HEAT STRESS.
-- Starter Python Function source is in `azure/functions/processTelemetry/` for IoT Hub-compatible Event Hub ingestion and Cosmos DB output.
+## Azure resources previously observed
 
-## Important limitations
-- These source changes are committed to GitHub but have not been deployed to Azure or end-to-end tested in this session.
-- The Wokwi sketch still has placeholder HTTP workflow URLs and is not yet configured for direct IoT Hub device authentication. Do not add real signed URLs or keys to the repository.
-- The dashboard API endpoint remains a placeholder. Its expected response is either one telemetry object, an array of telemetry objects, or an object with a `readings` array.
-- The Event Grid humidity notification, 10-minute silent-device monitor, and any required extension feature still need implementation/connection evidence.
+The owner previously shared Azure Portal information showing these resources:
 
-## Additional S10 source added
-- `azure/functions/getReadings/`: HTTP API starter that queries recent S10 readings from Cosmos DB.
-- `azure/functions/silentDeviceMonitor/`: timer-triggered monitor that checks for 10 minutes without telemetry and posts to a privately configured Logic App callback, with a 10-minute cooldown stored in Table Storage.
-- `azure/functions/requirements.txt` and `host.json`: shared Python Function App dependencies/runtime configuration.
-- `docs/COSMOS_DB_SCHEMA_S10.md`: telemetry document fields and dashboard response shape.
-- `azure/logic-apps/S10-humidity-alert-event-grid.md`: scenario humidity filter and email subject specification.
+- IoT Hub: `overobot-iot-hub79`
+- Stream Analytics: `iot-telemetry-stream` (previously reported Running)
+- Service Bus namespace: `overobot-alert-bus`, queue `iot-alerts`
+- Storage account: `sts102026512836`
+- Static Web App: `esp32-iot-dashboard-riyadh`
+- Gmail Logic App: `overobot-gmail-alert`
+- Other Logic Apps: `overobot-iot-alert-logicapp`, `esp32-dashboard-read`, and `esp32-dashboard-http`
 
-## Remaining deployment/configuration tasks
-- Configure and deploy the Python Function App with its application settings and compatible bindings.
-- Confirm the Cosmos DB database, container, partition key, and credentials in secure settings.
-- Connect the dashboard to the protected `getReadings` endpoint and configure CORS/authentication.
-- Configure Event Grid delivery and the existing Gmail Logic App with the scenario filter and cooldown.
-- Configure the silent-device monitor's private Logic App callback and Table Storage state.
-- Configure a secure ESP32-to-IoT-Hub ingestion path. The current Wokwi sketch still uses private HTTP workflow endpoint placeholders, not direct IoT Hub authentication.
-- Identify and implement the selected extension feature from the course brief; the exact list of permitted extensions is not present in the current repository context.
-- Add sanitized deployment evidence and perform the required end-to-end checks before claiming completion.
+These observations do not establish that all resources are currently running or correctly connected. Cosmos DB and the Function App deployment details have not been confirmed from the available portal evidence.
+
+## Not yet verified / required before claiming completion
+
+1. **IoT Hub ingestion:** The checked-in Wokwi sketch prints the S10 telemetry JSON but still has placeholder HTTP workflow endpoints. It does not yet authenticate and send device-to-cloud telemetry directly to IoT Hub.
+2. **Stream Analytics:** The SQL file is a template. Confirm the job's actual input/output aliases and field schema, then paste/deploy the query and verify both outputs.
+3. **Azure Functions:** The Python source has not been deployed to a confirmed Function App. Confirm runtime, hosting plan, extension bundle/bindings, app settings, and deployment package.
+4. **Cosmos DB:** Confirm database/container names and partition key. The proposed output binding expects the partition key to match a field present in each document (suggested `/deviceId`).
+5. **Dashboard API:** The dashboard endpoint remains a placeholder. The API Function uses Function-level authorization; do not expose its function key in public browser JavaScript. Put the key behind a server-side proxy or another protected gateway.
+6. **Humidity email:** The S10 strict >60% rule is documented in the Stream Analytics query and Logic App notes. Confirm the queue/Event Grid/Logic App routing and the actual email action. Exactly 60% must not alert.
+7. **Silent-device email:** Configure the monitor's private Logic App callback and Table Storage settings; verify the 10-minute silence threshold and cooldown.
+8. **SignalR:** The course architecture mentions SignalR. The current dashboard source uses HTTP polling and is not yet a SignalR implementation. Confirm whether SignalR is mandatory for the assigned scenario and add it if required.
+9. **Extension feature:** The exact extension choices in the course brief are not available in the current repository context. Identify the selected extension and add evidence.
+10. **Evidence:** Add sanitized Azure screenshots/logs and complete end-to-end verification before describing the deployment as complete.
+
+## Security
+
+- Never commit Azure connection strings, keys, device SAS tokens, Function keys, signed Logic App callback URLs, passwords, connector credentials, or `.env` / `local.settings.json` files.
+- Do not put a Function key or signed Logic App URL in public dashboard JavaScript.
+- Regenerate signed callback URLs that may have been exposed in earlier source/archive material.
+- Use Azure app settings or a secret store for credentials.
+
+## Honest status
+
+The repository now contains substantially more source and deployment documentation, but a Git commit is not proof of Azure deployment. No end-to-end success is claimed until the live resource configuration and telemetry path are verified.
