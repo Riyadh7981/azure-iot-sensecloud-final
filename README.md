@@ -20,6 +20,7 @@ See [Scenario S10](docs/SCENARIO_S10.md) for the assigned formula, thresholds, a
 - `azure/functions/processTelemetry/` — Event Hub-triggered telemetry validation, Humidex calculation, status classification, and Cosmos DB output.
 - `azure/functions/getReadings/` — HTTP API starter for recent S10 Cosmos DB readings.
 - `azure/functions/silentDeviceMonitor/` — timer-triggered 10-minute silent-device monitor with alert cooldown.
+- `azure/stream-analytics/S10-query.sql` — Stream Analytics query template to archive S10 readings and route humidity strictly above 60% to the alert queue.
 - `azure/static-web-app/` — sanitized S10 dashboard with session counters and charts.
 - `azure/logic-apps/` — Logic App resource notes and S10 humidity-alert configuration.
 - `docs/SCENARIO_S10.md` — assigned scenario requirements.
