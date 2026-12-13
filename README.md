@@ -59,3 +59,9 @@ The repository contains source code and deployment documentation for the listed 
 
 - GitHub repository: https://github.com/Riyadh7981/azure-iot-sensecloud-final
 - Wokwi simulation: https://wokwi.com/projects/482862226559068161
+
+
+## Final submission and defense
+
+- [Final submission and Azure verification checklist](docs/FINAL_SUBMISSION_CHECKLIST.md)
+- [S10 project defense notes and likely questions](docs/DEFENSE_NOTES_S10.md)
