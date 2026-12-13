@@ -6,6 +6,7 @@ This folder contains a sanitized copy of the ESP32 temperature and humidity dash
 
 - Original live repository: https://github.com/Riyadh7981/esp32-iot-dashboard
 - Azure Static Web App: `esp32-iot-dashboard-riyadh`
+- **Live dashboard:** https://gray-mud-0b3582e00.5.azurestaticapps.net
 - Front-end file: `index.html`
 - Dashboard reads JSON fields named `temperature` and `humidity` from an HTTP GET endpoint.
 - The browser refreshes the readings every 5 seconds and keeps the latest 20 points in the temperature and humidity charts.
