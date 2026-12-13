@@ -55,11 +55,13 @@ The repository contains source code and deployment documentation for the listed 
 - Regenerate any signed endpoint URL that may have been exposed in an earlier archive or source file.
 - Keep Azure credentials in Function App settings or another approved secret store.
 
-## Project links
+## Live project links
 
-- GitHub repository: https://github.com/Riyadh7981/azure-iot-sensecloud-final
-- Wokwi simulation: https://wokwi.com/projects/482862226559068161
+- **Live Wokwi ESP32 simulation:** https://wokwi.com/projects/482862226559068161
+- **Live Azure dashboard:** Pending confirmation of the Static Web App's default hostname. The Azure resource name alone does not reveal its public URL, so no URL is guessed here.
+- **Dashboard source in this repository:** [azure/static-web-app/index.html](azure/static-web-app/index.html)
 
+> Note: The Wokwi simulation link opens the live simulator project. The checked-in firmware still uses private endpoint placeholders, so a running simulation does not by itself prove that telemetry is reaching Azure. The dashboard's public URL should be added after copying the exact URL from Azure Portal → Static Web App → Overview → URL.
 
 ## Final submission and defense
 
