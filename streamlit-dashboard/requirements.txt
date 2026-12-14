@@ -1,0 +1,6 @@
+streamlit
+pandas
+plotly
+azure-storage-blob
+azure-iot-device
+python-dotenv
