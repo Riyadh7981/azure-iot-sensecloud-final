@@ -288,3 +288,16 @@ Use `docs/DEPLOYMENT_STATUS.md` and `docs/DEPLOYMENT_GUIDE_S10.md` for the curre
 The S10 SenseCloud repository organizes the Gecko Terrarium IoT project into firmware, Azure processing templates, dashboard source, alert configuration notes, and deployment documentation. It documents the scenario-specific Humidex calculation, status thresholds, and strict humidity alert rule.
 
 The repository and live project links provide a central location for reviewing the source and project materials. Azure end-to-end operation should be described according to the components that have actually been configured and demonstrated.
+
+## 10. Additional Python Dashboard and IoT Device Sender
+
+An additional Streamlit-based dashboard and simulated IoT Hub device sender are available in `streamlit-dashboard/`.
+
+- `app.py`: reads telemetry JSON-lines files from Azure Blob Storage and displays temperature, humidity, charts, and recent records.
+- `iot_device.py`: sends simulated S10 telemetry to Azure IoT Hub every 30 seconds.
+- `requirements.txt`: Python dependencies.
+- `.env.example`: safe environment-variable template. Create a private local `.env` file from it before running.
+
+See [streamlit-dashboard/README.md](streamlit-dashboard/README.md) for local setup and configuration.
+
+**Security:** Real credentials are not included in this repository. Do not commit `.env`, Azure connection strings, device keys, Gmail app passwords, or signed callback URLs. The Streamlit dashboard is a separate Python application and is not automatically hosted by the Azure Static Web App URL above. Its Azure data and email integrations require local configuration and end-to-end verification.
